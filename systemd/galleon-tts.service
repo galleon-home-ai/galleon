@@ -1,0 +1,17 @@
+[Unit]
+Description=Galleon offline text-to-speech
+After=network-online.target
+
+[Service]
+User=galleon-tools
+EnvironmentFile=/etc/galleon/tools.env
+ExecStart=/opt/galleon/venv/bin/uvicorn tts_service:app --app-dir /opt/galleon/tools --host 127.0.0.1 --port 8703
+# Sandboxing: the tool user cannot see home folders or write to the system.
+ProtectHome=true
+ProtectSystem=strict
+PrivateTmp=true
+NoNewPrivileges=true
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
